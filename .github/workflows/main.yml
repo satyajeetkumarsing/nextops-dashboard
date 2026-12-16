@@ -1,0 +1,27 @@
+name: Nextops Dashboard
+
+on: 
+  push:
+    branches: [main]
+
+jobs:
+  Nodejsinstall:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout
+        uses: actions/checkout@v6.1.0
+
+      - name: NodeJS with cache
+        uses: Drafteame/node-cache-action@v0.3.0
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: build app
+        run: npm run build
+
+      - name: Upload a Build Artifact
+        uses: actions/upload-artifact@v7.0.2
+
+        
