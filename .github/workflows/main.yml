@@ -12,8 +12,11 @@ jobs:
       - name: checkout
         uses: actions/checkout@v6.1.0
 
-      - name: NodeJS with cache
-        uses: Drafteame/node-cache-action@v0.3.0
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 20
+          cache: npm
 
       - name: Install Dependencies
         run: npm install
@@ -26,5 +29,6 @@ jobs:
         with:
           name: nodejs-build
           path: build/
-
+          if-no-files-found: error
+        
         
